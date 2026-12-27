@@ -1,0 +1,116 @@
+@font-face {
+  font-family: "UnifrakturCook";
+  src: url("unifrakturcook-latin-700-normal.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+}
+
+html {
+  --accent-color: #1de9b6;
+  --bg-color: #02080a;
+  --panel-color: #061215;
+  --text-color: #d5f5ec;
+  --gothic: "UnifrakturCook", "Old English Text MT", fantasy, serif;
+  --mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, "Courier New", monospace;
+  background-color: var(--bg-color);
+}
+
+#matrix {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  opacity: 0.55;
+}
+
+body {
+  max-width: 800px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1em;
+  padding-right: 1em;
+  color: var(--text-color);
+  font-family: var(--mono);
+  line-height: 1.6;
+}
+
+header h1 {
+  text-align: center;
+  color: var(--accent-color);
+  font-family: var(--gothic);
+  font-size: 3.2em;
+  font-weight: 700;
+  text-shadow: 0 0 14px var(--accent-color);
+}
+
+nav ul {
+  margin: 0;
+  padding: 0;
+}
+
+nav li {
+  display: inline;
+}
+
+nav a {
+  display: inline-block;
+  background-color: var(--bg-color);
+  color: var(--accent-color);
+  text-decoration: none;
+  font-weight: bold;
+  padding-left: 1em;
+  padding-right: 1em;
+  border: 2px solid var(--accent-color);
+  border-top-left-radius: 0.5em;
+  border-top-right-radius: 0.5em;
+  opacity: 0.7;
+}
+
+nav a.current,
+nav a:hover {
+  opacity: 1;
+}
+
+nav a.current {
+  background-color: var(--panel-color);
+  border-bottom-color: var(--panel-color);
+}
+
+main {
+  background-color: var(--panel-color);
+  border: 2px solid var(--accent-color);
+  border-radius: 0.5em;
+  padding: 1.5em;
+  box-shadow: 0 0 18px rgba(29, 233, 182, 0.3);
+}
+
+main h2 {
+  margin: 0;
+  color: var(--accent-color);
+  border-bottom: 2px dotted var(--accent-color);
+}
+
+main h3 {
+  color: var(--accent-color);
+}
+
+main a {
+  color: var(--accent-color);
+}
+
+main a:hover {
+  text-decoration: underline;
+}
+
+footer p {
+  text-align: center;
+  color: #9fc9bd;
+  font-size: smaller;
+  text-shadow: 0 0 4px var(--bg-color), 0 0 8px var(--bg-color), 0 0 12px var(--bg-color);
+}
+
+@media print {
+  #matrix { display: none; }
+}
